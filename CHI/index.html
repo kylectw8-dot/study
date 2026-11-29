@@ -70,7 +70,7 @@ function nice(file){
   const form=(s.match(/^(F\d)[_-]/i)||[])[1];
   if(form) s=s.slice(form.length+1);
   s=s.replace(/[_-](\d[AB])(?=[_-])/i,"");
-  s=s.replace(/unit\s?(\d+)-(\d+)/i,"Unit $1–$2").replace(/[_-]+/g," ").replace(/unit\s?(\d+)/i,"Unit $1").replace(/\b\w/g,c=>c.toUpperCase()).replace(/^Ces\b/,"CES").replace(/^Chist\b/,"中史").replace(/^Chi\b/,"中文");
+  s=s.replace(/unit\s?(\d+)-(\d+)/i,"Unit $1–$2").replace(/[_-]+/g," ").replace(/unit\s?(\d+)/i,"Unit $1").replace(/\b\w/g,c=>c.toUpperCase()).replace(/^Ces\b/,"CES").replace(/^Chist\b/,"中史").replace(/^Chi\b/,"中文").replace(/\bComposition Detailed Notes$/,"作文 詳細版").replace(/\bComposition Study Guide$/,"作文 簡易版");
   return {title:s, form:form?form.toUpperCase():""};
 }
 // Group key: optional book (1A/1B) + unit number
@@ -78,6 +78,7 @@ function groupOf(n){
   const book=((n.match(/[_-](\d[AB])[_-]/i)||[])[1]||"").toUpperCase();
   const m=n.match(/unit\s?_?-?(\d+)(?:-(\d+))?/i);
   const u=m?+m[1]:999, label=m?("Unit "+m[1]+(m[2]?"–"+m[2]:"")):"Other files";
+  if(!m&&/composition/i.test(n)) return {key:"0-990",label:"卷二作文"};
   return {key:(book||"0")+"-"+String(u).padStart(3,"0"), label:(book&&m?"Book "+book+" · ":"")+label};
 }
 let files=[], active="all";
