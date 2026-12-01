@@ -5,7 +5,7 @@ var P=null,idx=0,blanks=[],sel=-1,checked=false,locked={};
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function zhOn(){return $("zhToggle").checked}
-function applyZh(){document.body.classList.toggle("hidezh",!zhOn())}
+function applyZh(){document.body.classList.toggle("hidezh",!zhOn());document.body.classList.toggle("hard",!!(P&&P.x&&P.x.length))}
 $("zhToggle").addEventListener("change",applyZh);
 
 document.querySelectorAll("[data-p]").forEach(function(b){b.addEventListener("click",function(){start(+b.getAttribute("data-p"))})});
@@ -17,12 +17,12 @@ function start(i){
   $("ptitle").textContent=P.t;
   var box=$("passage");box.innerHTML="";var n=0;
   P.segs.forEach(function(s){
-    if(typeof s==="string"){box.appendChild(document.createTextNode(s));return}
+    if(typeof s==="string"){var sp=document.createElement("span");sp.innerHTML=s;box.appendChild(sp);return}
     var k=n++;var b=el("button","blank");b.type="button";b.dataset.k=k;
     b.addEventListener("click",function(){tapBlank(k)});box.appendChild(b);blanks[k].el=b;
   });
   var bank=$("bank");bank.innerHTML="";
-  shuffle(blanks.map(function(x){return x.w})).forEach(function(w){
+  shuffle(blanks.map(function(x){return x.w}).concat(P.x||[])).forEach(function(w){
     var c=el("button","chip");c.type="button";c.dataset.w=w;c.appendChild(document.createTextNode(w));
     var z=el("small",null,D.zh[w]||"");c.appendChild(z);
     c.addEventListener("click",function(){tapWord(w)});bank.appendChild(c);
@@ -112,7 +112,7 @@ $("checkBtn").addEventListener("click",function(){
 $("speakBtn").addEventListener("click",function(){
   if(!("speechSynthesis" in window))return;
   speechSynthesis.cancel();
-  var t=P.segs.map(function(s){if(typeof s==="string")return s;var b=blanks.find(function(x){return x.w===s.w});return b&&b.v?b.v:" blank "}).join("");
+  var t=P.segs.map(function(s){if(typeof s==="string")return s;var b=blanks.find(function(x){return x.w===s.w});return b&&b.v?b.v:" blank "}).join("").replace(/<br\s*\/?>/g,". ").replace(/<[^>]+>/g," ");
   var u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=0.85;speechSynthesis.speak(u);
 });
 })();

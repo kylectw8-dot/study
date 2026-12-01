@@ -28,3 +28,8 @@
 .fix{margin:10px 0;padding:10px 12px;border-left:5px solid var(--badline);background:var(--bad);border-radius:8px}
 .fix b{font-size:1.05rem}
 .hidezh .zh,.hidezh .chip small{display:none}
+.lvl{margin:14px 0 -4px;font-weight:700;font-size:.95rem;color:var(--soft)}
+.passage br+br{display:block;content:'';margin-top:6px}
+.hard .chip small{display:none}
+.hardnote{display:none;font-weight:400;font-size:.8rem;color:var(--soft)}
+.hard .hardnote{display:inline}
