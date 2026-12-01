@@ -1,0 +1,30 @@
+.backbar{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.backbar a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font-weight:700;text-decoration:none}
+.backbar a:hover,.backbar a:focus-visible{background:var(--ink);color:var(--paper);outline:none}
+.how{margin:8px 0 16px;padding-left:1.4em}
+.how li{margin:4px 0}
+.demo{display:inline-block;min-width:4em;border-bottom:3px solid var(--pick);color:var(--pick);font-weight:700;text-align:center}
+.passage{font-size:1.08rem;line-height:2.4;margin-top:12px}
+.blank{font:inherit;font-weight:700;display:inline-flex;align-items:baseline;gap:4px;min-width:6.5em;min-height:40px;padding:0 10px;margin:2px 1px;
+  border:0;border-bottom:3px solid var(--soft);border-radius:8px 8px 0 0;background:var(--bg);color:var(--ink);cursor:pointer;vertical-align:baseline;line-height:1.6}
+.blank .n{font-size:.75rem;font-weight:600;color:var(--soft)}
+.blank.sel{border-bottom-color:var(--pick);background:color-mix(in srgb,var(--pick) 18%,var(--paper));outline:3px solid var(--pick);outline-offset:1px}
+.blank.filled{border-bottom-color:var(--ink)}
+.blank.ok{background:var(--good);border-bottom-color:var(--goodline);cursor:default}
+.blank.no{background:var(--bad);border-bottom-color:var(--badline)}
+.blank:focus-visible{outline:3px solid var(--pick);outline-offset:2px}
+.bank{position:sticky;bottom:0;z-index:5;margin-top:14px;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:10px 12px 12px;
+  box-shadow:0 -6px 18px rgba(0,0,0,.12);padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+.banklabel{font-weight:700;font-size:.9rem;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;max-height:34vh;overflow-y:auto}
+.chip{font:inherit;font-weight:700;font-size:1rem;min-height:40px;padding:3px 12px;border-radius:999px;border:2px solid var(--pick);background:var(--paper);color:var(--ink);cursor:pointer;text-align:center;line-height:1.2}
+.chip small{display:block;font-weight:400;font-size:.7rem;color:var(--soft)}
+.chip:hover{background:color-mix(in srgb,var(--pick) 12%,var(--paper))}
+.chip.used{opacity:.3;border-style:dashed;cursor:default}
+.chip:focus-visible{outline:3px solid var(--pick);outline-offset:2px}
+.bank .row{margin-top:8px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+#result{margin-top:14px}
+.fix{margin:10px 0;padding:10px 12px;border-left:5px solid var(--badline);background:var(--bad);border-radius:8px}
+.fix b{font-size:1.05rem}
+.hidezh .zh,.hidezh .chip small{display:none}
