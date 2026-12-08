@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>F1 Maths – Brackets &amp; Fractions Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="is-quiz.css">
+<style>
+.backbar{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.backbar a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font-weight:700;text-decoration:none}
+.backbar a:hover,.backbar a:focus-visible{background:var(--ink);color:var(--paper);outline:none}
+.u5{border-left:12px solid #2F80ED}.u6{border-left:12px solid #B5487A}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;line-height:1.15;font-size:.92em}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 .2em}
+.fr>span:last-child{padding:0 .2em}
+.mx{white-space:nowrap}
+.qtext{font-size:1.45rem;line-height:1.9;font-variant-numeric:tabular-nums}
+.math{white-space:nowrap}
+.opt{font-size:1.15rem;min-height:56px}
+.steps{margin:10px 0 0;padding:10px 14px;background:var(--paper);border:2px solid var(--line);border-radius:10px}
+.steps h4{margin:0 0 6px;font-size:1rem}
+.steps ol{margin:0;padding-left:1.4em}
+.steps li{margin:6px 0;line-height:1.9}
+.steps .why{display:block;font-size:.85rem;color:var(--soft)}
+.mistake{margin:8px 0 0;font-size:.95rem}
+.rule{background:var(--tip);border:2px dashed var(--tipline);border-radius:10px;padding:8px 12px;margin:8px 0 0;font-size:.95rem}
+.lvl small{line-height:1.4}
+.review li{margin:12px 0}
+</style>
+<script src="/study/gate.js"></script></head>
+<body>
+<div class="wrap">
+<nav class="backbar" aria-label="Go back"><a href="./">← Back to subject page</a><a href="/study/">🏠 All subjects</a></nav>
+
+<section id="start">
+  <h1>Brackets &amp; Fractions Practice ✏️</h1>
+  <p class="sub">Form 1 Maths · Chapters 1, 2 and 4. New questions every time. If you get one wrong, read the working and learn the trap.</p>
+  <div class="card">
+    <b>Choose a level</b>
+    <div class="choose" id="levels"></div>
+    <label class="toggle"><input type="checkbox" id="zhToggle" checked> Show Chinese hints 中文提示</label>
+    <p class="tip" style="margin-bottom:0">💡 Have paper and a pencil ready. Work it out first, then choose your answer.</p>
+  </div>
+</section>
+
+<section id="quiz" class="hidden">
+  <div class="top"><span id="count"></span><span id="pts">⭐ 0</span></div>
+  <div class="bar" aria-hidden="true"><span id="barFill"></span></div>
+  <div class="card">
+    <span class="tag" id="topic"></span>
+    <p class="qtext" id="qtext"></p>
+    <p class="zh" id="qzh"></p>
+    <div class="opts" id="opts" role="group" aria-label="Answer choices"></div>
+    <div id="fb" class="fb hidden" role="status" aria-live="polite"></div>
+    <div class="row"><button class="btn hidden" id="nextBtn" type="button">Next question</button></div>
+  </div>
+</section>
+
+<section id="end" class="hidden">
+  <h1>Round finished! 🎉</h1>
+  <div class="card">
+    <div class="stars" id="stars"></div>
+    <div class="score" id="final"></div>
+    <p id="msg"></p>
+    <div id="reviewBox"></div>
+    <div class="row">
+      <button class="btn" id="weakBtn" type="button">Practise my mistakes again</button>
+      <button class="btn alt" id="againBtn" type="button">New round, same level</button>
+      <button class="btn alt" id="homeBtn" type="button">Choose another level</button>
+    </div>
+  </div>
+</section>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- fractions ---------- */
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t}return a||1}
+function lcm(a,b){return Math.abs(a*b)/gcd(a,b)}
+function Q(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d}var g=gcd(n,d);return {n:n/g,d:d/g}}
+function add(a,b){return Q(a.n*b.d+b.n*a.d,a.d*b.d)}
+function sub(a,b){return Q(a.n*b.d-b.n*a.d,a.d*b.d)}
+function mul(a,b){return Q(a.n*b.n,a.d*b.d)}
+function div(a,b){return Q(a.n*b.d,a.d*b.n)}
+function eq(a,b){return a.n===b.n&&a.d===b.d}
+function I(n){return Q(n,1)}
+var M="−";
+function num(n){return n<0?M+(-n):""+n}
+function frh(n,d){return '<span class="fr"><span>'+n+'</span><span>'+d+'</span></span>'}
+/* value to html: mixed numbers when |value|>1 */
+function H(q,mixed){
+  if(mixed===undefined)mixed=true;
+  if(q.d===1)return num(q.n);
+  var s=q.n<0?M:"",a=Math.abs(q.n);
+  if(mixed&&a>q.d)return '<span class="mx">'+s+Math.floor(a/q.d)+frh(a%q.d,q.d)+'</span>';
+  return s+frh(a,q.d);
+}
+function P(q){return (q.n<0)?'('+H(q)+')':H(q)} /* bracket negatives */
+function mixh(w,n,d){return '<span class="mx">'+w+frh(n,d)+'</span>'}
+/* ---------- random ---------- */
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function nz(a,b){var v;do{v=ri(a,b)}while(v===0);return v}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function pf(){var d=ri(2,9),n=ri(1,d-1);return Q(n,d)} /* proper fraction */
+function pfr(){var f;do{f=pf()}while(f.d===1);return f}
+function sf(){var d=pick([2,3,4,5,6]);return Q(ri(1,d-1),d)}
+function T(n){return n<0?" "+M+" "+(-n):" + "+n} /* signed term */
+function V(){return pick(["x","x","x","y","k","a","m"])}
+
+/* ---------- level & question generators ----------
+   each returns {q, zh, ans:Q, wrong:[{v:Q, why}], steps:[[html,why]], rule, ansPre} */
+var LV=[
+ {t:"Level 1: Brackets first",s:"Order of operations with brackets · Ch 1 & 2",zh:"先括號，再乘除，後加減",g:[]},
+ {t:"Level 2: Fraction skills",s:"+ − × ÷ fractions and mixed numbers · Ch 1",zh:"分數加減乘除",g:[]},
+ {t:"Level 3: Brackets + fractions",s:"Like HW 1-C1 Q7–8 · Ch 1",zh:"括號與分數混合計算",g:[]},
+ {t:"Level 4: Equations with brackets",s:"Like HW 4-B1 Q1–6, 4-B2 Q7–12 · Ch 4",zh:"有括號的方程",g:[]},
+ {t:"Level 5: Equations with fractions",s:"Like HW 4-B1 Q7–12, 4-B2 Q1–6 · Ch 4",zh:"有分數的方程",g:[]}
+];
+var RULE1="Order: ① Brackets ( ) [ ] → ② × and ÷ (left to right) → ③ + and − (left to right)";
+
+/* L1 */
+LV[0].g.push(function(){var a=ri(2,6),b=ri(1,9),c=ri(1,9),d=ri(1,a*(b+c)-1),r=a*(b+c)-d;
+ return {q:a+" × ("+b+" + "+c+") "+M+" "+d,zh:"先計括號",ans:I(r),
+  wrong:[{v:I(a*b+c-d),why:"You did "+a+" × "+b+" first and ignored the brackets."},{v:I(a*(b+c-d)),why:"You put "+M+" "+d+" inside the brackets. Only "+b+" + "+c+" is in the brackets."},{v:I(a*(b+c)+d),why:"You added "+d+" instead of subtracting it."}],
+  steps:[[a+" × ("+b+" + "+c+") "+M+" "+d,""],["= "+a+" × "+(b+c)+" "+M+" "+d,"Brackets first"],["= "+(a*(b+c))+" "+M+" "+d,"× before −"],["= "+r,""]],rule:RULE1}});
+LV[0].g.push(function(){var e=ri(2,6),p=ri(2,9),qq=e*ri(1,4),c=ri(1,qq-1),d=qq-c,b=ri(1,9),a=b+p,r=p*qq/e;
+ return {q:"("+a+" "+M+" "+b+") × ("+c+" + "+d+") ÷ "+e,zh:"兩組括號都要先計",ans:I(r),
+  wrong:[{v:I(p*qq),why:"You forgot to ÷ "+e+" at the end."},{v:Q(p*qq*e),why:"You multiplied by "+e+" instead of dividing."},{v:Q(p*c+d,e),why:"You worked out "+p+" × "+c+" + "+d+" without the second brackets."}],
+  steps:[["("+a+" "+M+" "+b+") × ("+c+" + "+d+") ÷ "+e,""],["= "+p+" × "+qq+" ÷ "+e,"Work out both brackets first"],["= "+(p*qq)+" ÷ "+e,"× and ÷ from left to right"],["= "+r,""]],rule:RULE1}});
+LV[0].g.push(function(){var c=ri(2,6),s=c*nz(-6,6),b=ri(1,15),a=b-s;if(a<=0){b+=1-a;a=1}a=b-s;
+ return {q:"["+M+a+" + (+"+b+")] ÷ "+c,zh:"方括號 [ ] 也要先計",ans:I(s/c),
+  wrong:[{v:I(-s/c),why:"Sign mistake: "+M+a+" + "+b+" = "+num(s)+", so the answer is "+num(s/c)+"."},{v:Q(-a-b,c),why:"You did "+M+a+" "+M+" "+b+". Adding (+"+b+") means + "+b+"."},{v:Q(-a*c+b,c),why:"You divided only (+"+b+") by "+c+". Do the whole square bracket first."}],
+  steps:[["["+M+a+" + (+"+b+")] ÷ "+c,""],["= ["+M+a+" + "+b+"] ÷ "+c,"+ (+"+b+") is the same as + "+b],["= "+num(s)+" ÷ "+c,"Brackets first"],["= "+num(s/c),"(−) ÷ (+) = (−),  (+) ÷ (+) = (+)"]],rule:"Signs: same signs → positive (+); different signs → negative (−)"}});
+LV[0].g.push(function(){var a=ri(2,9),b=ri(2,9),c=ri(2,20),r=a*b-c;
+ return {q:"("+M+a+")("+M+b+") "+M+" (+"+c+")",zh:"(−) × (−) = (+)",ans:I(r),
+  wrong:[{v:I(-a*b-c),why:"("+M+a+") × ("+M+b+") is positive: "+(a*b)+", not "+M+(a*b)+"."},{v:I(a*b+c),why:"− (+"+c+") means subtract "+c+"."},{v:I(-a*b+c),why:"Two sign mistakes: ("+M+")("+M+") = (+), and − (+"+c+") = − "+c+"."}],
+  steps:[["("+M+a+")("+M+b+") "+M+" (+"+c+")",""],["= (+"+(a*b)+") "+M+" (+"+c+")","(−) × (−) = (+)  · × before −"],["= "+(a*b)+" "+M+" "+c,""],["= "+num(r),""]],rule:"Signs: (−)×(−) = (+), (−)×(+) = (−)"}});
+LV[0].g.push(function(){var b=ri(2,5),c=ri(4,9),d=ri(1,c-1),a=b*(c-d)+ri(1,15),r=a-b*(c-d);
+ return {q:a+" "+M+" "+b+" × ("+c+" "+M+" "+d+")",zh:"不要由左至右先減！",ans:I(r),
+  wrong:[{v:I((a-b)*(c-d)),why:"You did "+a+" − "+b+" first. × comes before −."},{v:I(a-b*c-d),why:"You didn't work out the brackets first."},{v:I(a+b*(c-d)),why:"You added instead of subtracting."}],
+  steps:[[a+" "+M+" "+b+" × ("+c+" "+M+" "+d+")",""],["= "+a+" "+M+" "+b+" × "+(c-d),"Brackets first"],["= "+a+" "+M+" "+(b*(c-d)),"× before −"],["= "+r,""]],rule:RULE1}});
+
+/* L2 */
+function addSteps(a,b,op){var L=lcm(a.d,b.d),m1=L/a.d,m2=L/b.d,t=op==="+"?a.n*m1+b.n*m2:a.n*m1-b.n*m2,r=Q(t,L);
+ var s=[[H(a,false)+" "+(op==="+"?"+":M)+" "+H(b,false),""],["= "+frh(a.n+" × "+m1,a.d+" × "+m1)+" "+(op==="+"?"+":M)+" "+frh(b.n+" × "+m2,b.d+" × "+m2),"Make the same denominator: "+L]];
+ s.push(["= "+frh(a.n*m1,L)+" "+(op==="+"?"+":M)+" "+frh(b.n*m2,L),""]);s.push(["= "+frh(num(t),L),"Add / subtract the numerators only"]);
+ if(r.d!==L||Math.abs(r.n)>r.d)s.push(["= "+H(r),"Simplify"]);return s}
+LV[1].g.push(function(){var a,b;do{a=pf();b=pf()}while(a.d===b.d);var r=add(a,b);
+ return {q:H(a)+" + "+H(b),zh:"先通分，再把分子相加",ans:r,
+  wrong:[{v:Q(a.n+b.n,a.d+b.d),why:"Never add the denominators! Make them the same first."},{v:Q(a.n+b.n,a.d*b.d),why:"When you change the denominator, change the numerator too."},{v:Q(a.n*b.n,a.d*b.d),why:"That is ×, not +."}],steps:addSteps(a,b,"+"),rule:"+ and −: same denominator first, then add/subtract the numerators. Denominator stays the same."}});
+LV[1].g.push(function(){var a,b;do{a=pf();b=pf()}while(a.d===b.d||a.n*b.d<=b.n*a.d);var r=sub(a,b);
+ return {q:H(a)+" "+M+" "+H(b),zh:"先通分，再把分子相減",ans:r,
+  wrong:[{v:Q(Math.abs(a.n-b.n)||1,Math.abs(a.d-b.d)||1),why:"Never subtract the denominators! Make them the same first."},{v:Q(a.n-b.n,a.d*b.d),why:"When you change the denominator, change the numerator too."},{v:add(a,b),why:"That is +, not −."}],steps:addSteps(a,b,"-"),rule:"+ and −: same denominator first, then add/subtract the numerators."}});
+LV[1].g.push(function(){var a=pfr(),b=pfr(),r=mul(a,b);
+ return {q:H(a)+" × "+H(b),zh:"分子乘分子，分母乘分母",ans:r,
+  wrong:[{v:div(a,b),why:"You flipped the second fraction. Only flip for ÷."},{v:Q(a.n*b.n,a.d+b.d),why:"Multiply the denominators too: "+a.d+" × "+b.d+"."},{v:add(a,b),why:"That is +, not ×."}],
+  steps:[[H(a)+" × "+H(b),""],["= "+frh(a.n+" × "+b.n,a.d+" × "+b.d),"Top × top, bottom × bottom (no common denominator needed)"],["= "+frh(a.n*b.n,a.d*b.d),""],["= "+H(r),"Simplify"]],rule:"×: top × top, bottom × bottom. Simplify at the end (or cancel first)."}});
+LV[1].g.push(function(){var a=pfr(),b=pfr();if(eq(a,b))b=Q(b.n,b.d+1);var r=div(a,b);
+ return {q:H(a)+" ÷ "+H(b),zh:"除以一個分數 = 乘它的倒數",ans:r,
+  wrong:[{v:mul(a,b),why:"You forgot to flip the second fraction. ÷ "+H(b,false)+" means × "+frh(b.d,b.n)+"."},{v:div(b,a),why:"You flipped the first fraction. Flip the SECOND one."},{v:Q(a.n*b.d,a.d*b.d),why:"Multiply the denominators by the flipped fraction too."}],
+  steps:[[H(a)+" ÷ "+H(b),""],["= "+H(a,false)+" × "+frh(b.d,b.n),"Keep, change ÷ to ×, flip the second fraction"],["= "+frh(a.n*b.d,a.d*b.n),""],["= "+H(r),"Simplify"]],rule:"÷: Keep the first · change ÷ to × · flip the second."}});
+LV[1].g.push(function(){var w=ri(1,4),f=pf(),g=pf();if(f.d===g.d)g=Q(g.n,g.d+1>9?g.d-1:g.d+1);if(g.d===1)g=Q(1,3);var m=add(I(w),f),r=sub(m,g);
+ return {q:mixh(w,f.n,f.d)+" "+M+" "+H(g),zh:"先把帶分數化為假分數",ans:r,
+  wrong:[{v:sub(mul(I(w),f),g),why:mixh(w,f.n,f.d)+" means "+w+" + "+H(f)+", not "+w+" × "+H(f)+"."},{v:sub(Q(f.n,f.d),g),why:"You lost the whole number "+w+"."},{v:add(m,g),why:"That is +, not −."}],
+  steps:[[mixh(w,f.n,f.d)+" "+M+" "+H(g),""],["= "+frh(m.n,m.d)+" "+M+" "+H(g),"Mixed → improper: "+w+" × "+f.d+" + "+f.n+" = "+m.n]].concat(addSteps(m,g,"-").slice(1)),rule:"Mixed numbers: change to improper fractions first."}});
+
+/* L3 */
+LV[2].g.push(function(){var a=sf(),b=sf(),c=sf(),d=sf();var bc=mul(b,c),r=add(sub(a,bc),d);
+ var lr=add(mul(sub(a,b),c),d),br=sub(a,mul(b,add(c,d)));
+ return {q:H(a)+" "+M+" "+H(b)+" × "+H(c)+" + "+H(d),zh:"先乘，再由左至右加減",ans:r,
+  wrong:[{v:lr,why:"You went left to right: "+H(a)+" − "+H(b)+" first. × must be done before −."},{v:br,why:"You added "+H(c)+" + "+H(d)+" first. There are no brackets there."},{v:add(add(a,bc),d),why:"The × part has a − in front: subtract it, don't add it."}],
+  steps:[[H(a)+" "+M+" "+H(b)+" × "+H(c)+" + "+H(d),""],["= "+H(a)+" "+M+" "+H(bc,false)+" + "+H(d),"× first: "+H(b)+" × "+H(c)+" = "+H(bc,false)],["= "+H(sub(a,bc),false)+" + "+H(d),"Then left to right: "+H(a)+" − "+H(bc,false)],["= "+H(r),""]],rule:RULE1}});
+LV[2].g.push(function(){var w=ri(2,4),f=sf(),g=sf(),h=sf(),k=sf();var m=add(I(w),f),A=sub(m,g),B=add(h,k),r=div(A,B);
+ return {q:"("+mixh(w,f.n,f.d)+" "+M+" "+H(g)+") ÷ ("+H(h)+" + "+H(k)+")",zh:"兩個括號先計，再除（乘倒數）",ans:r,
+  wrong:[{v:mul(A,B),why:"After the brackets you must ÷, which means × the flipped fraction."},{v:div(B,A),why:"You flipped the wrong fraction. Flip the one after ÷."},{v:add(sub(m,div(g,h)),k),why:"You ignored the brackets."}],
+  steps:[["("+mixh(w,f.n,f.d)+" "+M+" "+H(g)+") ÷ ("+H(h)+" + "+H(k)+")",""],["= ("+frh(m.n,m.d)+" "+M+" "+H(g)+") ÷ ("+H(h)+" + "+H(k)+")","Mixed → improper"],["= "+H(A,false)+" ÷ "+H(B,false),"Work out each bracket (same denominator inside each)"],["= "+H(A,false)+" × "+frh(B.d,B.n),"÷ → × the flipped fraction"],["= "+H(r),""]],rule:"Brackets first, then ÷ by flipping."}});
+LV[2].g.push(function(){var a=sf(),c=sf(),e=sf(),r=mul(a,add(c,e));
+ return {q:H(a)+" × ("+H(c)+" + "+H(e)+")",zh:"先計括號裏的加法",ans:r,
+  wrong:[{v:add(mul(a,c),e),why:"You only multiplied "+H(c)+". Work out the brackets first."},{v:mul(a,Q(c.n+e.n,c.d+e.d)),why:"Inside the brackets, add with the same denominator. Never add the denominators."},{v:div(a,add(c,e)),why:"That is ÷, not ×."}],
+  steps:[[H(a)+" × ("+H(c)+" + "+H(e)+")",""],["= "+H(a,false)+" × "+H(add(c,e),false),"Brackets first"],["= "+H(r),"Top × top, bottom × bottom, then simplify"]],rule:RULE1}});
+LV[2].g.push(function(){var a=sf(),c=sf();if(eq(a,c))c=Q(c.n,c.d+1);var na=Q(-a.n,a.d),r=add(na,c);
+ return {q:"("+M+H(a)+") "+M+" ("+M+H(c)+")",zh:"減一個負數 = 加",ans:r,
+  wrong:[{v:sub(na,c),why:"− (−"+H(c)+") becomes + "+H(c)+"."},{v:add(a,c),why:"The first fraction is negative."},{v:Q(-r.n,r.d),why:"Check the sign of your final answer."}],
+  steps:[["("+M+H(a)+") "+M+" ("+M+H(c)+")",""],["= "+M+H(a)+" + "+H(c),"− (−) = +"]].concat(addSteps(na,c,"+").slice(1)),rule:"− (−b) = + b"}});
+
+/* L4: equations with brackets */
+LV[3].g.push(function(){var v=V(),x=nz(-9,9),a=ri(2,9),b=nz(-9,9),c=a*(x+b);
+ return {q:a+"("+v+T(b)+") = "+num(c),zh:"括號外的數要乘括號內每一項",ans:I(x),pre:v+" = ",
+  wrong:[{v:Q(c-b,a),why:"You wrote "+a+v+T(b)+". Multiply BOTH terms: "+a+" × "+num(b)+" = "+num(a*b)+"."},{v:Q(c+a*b,a),why:"Moving "+num(a*b)+" to the other side changes its sign."},{v:I(-x),why:"Check the sign when you divide."}],
+  steps:[[a+"("+v+T(b)+") = "+num(c),""],[a+v+T(a*b)+" = "+num(c),"Expand: "+a+" × "+v+" and "+a+" × "+num(b)],[a+v+" = "+num(c)+T(-a*b),"Move "+num(a*b)+" to the right (change sign)"],[a+v+" = "+num(c-a*b),""],[v+" = "+num(x),"÷ "+a+" on both sides"]],rule:"a(x + b) = ax + ab: multiply EVERY term inside."}});
+LV[3].g.push(function(){var v=V(),x=nz(-9,9),a=ri(2,9),b=nz(1,9),c=-a*(x-b);
+ return {q:M+a+"("+v+" "+M+" "+b+") = "+num(c),zh:"負數乘入括號：每一項都要變號",ans:I(x),pre:v+" = ",
+  wrong:[{v:Q(-(c+a*b),a),why:"("+M+a+") × ("+M+b+") = +"+(a*b)+", not "+M+(a*b)+"."},{v:I(-x),why:"You divided by "+a+" instead of "+M+a+". Keep the negative sign."},{v:Q(-(c+b),a),why:"Multiply "+M+a+" by BOTH terms: ("+M+a+")("+M+b+") = +"+(a*b)+"."}],
+  steps:[[M+a+"("+v+" "+M+" "+b+") = "+num(c),""],[M+a+v+" + "+(a*b)+" = "+num(c),"("+M+a+")("+v+") = "+M+a+v+",  ("+M+a+")("+M+b+") = +"+(a*b)],[M+a+v+" = "+num(c)+" "+M+" "+(a*b),"Move +"+(a*b)+" (change sign)"],[M+a+v+" = "+num(c-a*b),""],[v+" = "+num(x),"÷ ("+M+a+") on both sides"]],rule:"−a(x − b) = −ax + ab: a minus outside changes EVERY sign inside."}});
+LV[3].g.push(function(){var v=V(),x=nz(-9,9),a=ri(2,9),b=nz(-9,9),c=a*(x+b);
+ return {q:num(c)+" = "+a+"("+v+T(b)+")",zh:"未知數在右邊也一樣做法",ans:I(x),pre:v+" = ",
+  wrong:[{v:Q(c-b,a),why:"Multiply BOTH terms in the brackets by "+a+"."},{v:Q(c+a*b,a),why:"Moving a number across = changes its sign."},{v:I(-x),why:"Check the sign of your answer."}],
+  steps:[[num(c)+" = "+a+"("+v+T(b)+")",""],[num(c)+" = "+a+v+T(a*b),"Expand"],[num(c)+T(-a*b)+" = "+a+v,"Move "+num(a*b)+" to the left"],[num(c-a*b)+" = "+a+v,""],[num(x)+" = "+v,"÷ "+a],[v+" = "+num(x),""]],rule:"a(x + b) = ax + ab"}});
+LV[3].g.push(function(){var v=V(),x=nz(-6,6),a=ri(2,4),b=ri(2,5),c=nz(-5,5),d=ri(1,9),e=a*(b*x+c)-d;
+ return {q:a+"("+b+v+T(c)+") "+M+" "+d+" = "+num(e),zh:"先展開，再移項",ans:I(x),pre:v+" = ",
+  wrong:[{v:Q(e+d-c,a*b),why:"You forgot to multiply "+num(c)+" by "+a+"."},{v:Q(e-d-a*c,a*b),why:"− "+d+" moves to the other side as + "+d+"."},{v:Q(e+d-a*c,b),why:"After expanding, the "+v+"-term is "+(a*b)+v+", not "+b+v+"."}],
+  steps:[[a+"("+b+v+T(c)+") "+M+" "+d+" = "+num(e),""],[(a*b)+v+T(a*c)+" "+M+" "+d+" = "+num(e),"Expand: "+a+" × "+b+v+" and "+a+" × "+num(c)],[(a*b)+v+T(a*c-d)+" = "+num(e),"Combine numbers"],[(a*b)+v+" = "+num(e)+T(-(a*c-d)),"Move the number across"],[(a*b)+v+" = "+num(a*b*x),""],[v+" = "+num(x),"÷ "+(a*b)]],rule:"Expand brackets → collect numbers → move across → divide."}});
+LV[3].g.push(function(){var v=V(),x=nz(-9,9),a=ri(2,6),b=nz(1,9),c=-a*(b-x);
+ return {q:M+a+"("+b+" "+M+" "+v+") = "+num(c),zh:"注意 −(−x) = +x",ans:I(x),pre:v+" = ",
+  wrong:[{v:Q(-(c+a*b),a),why:"("+M+a+")("+M+v+") = +"+a+v+", not "+M+a+v+"."},{v:Q(c-a*b,a),why:"("+M+a+") × "+b+" = "+M+(a*b)+"; moving it gives + "+(a*b)+"."},{v:Q(c+b,a),why:"Multiply "+M+a+" by BOTH terms: ("+M+a+") × "+b+" = "+M+(a*b)+"."}],
+  steps:[[M+a+"("+b+" "+M+" "+v+") = "+num(c),""],[M+(a*b)+" + "+a+v+" = "+num(c),"("+M+a+")("+b+") = "+M+(a*b)+",  ("+M+a+")("+M+v+") = +"+a+v],[a+v+" = "+num(c)+" + "+(a*b),"Move "+M+(a*b)+" (change sign)"],[a+v+" = "+num(c+a*b),""],[v+" = "+num(x),"÷ "+a]],rule:"−a(b − x) = −ab + ax"}});
+
+/* L5: equations with fractions */
+LV[4].g.push(function(){var v=V(),a=ri(2,9),c=nz(-6,6),b=nz(-9,9),x=a*c-b;
+ return {q:frh(v+T(b),a)+" = "+num(c),zh:"兩邊乘分母",ans:I(x),pre:v+" = ",
+  wrong:[{v:sub(Q(c,a),I(b)),why:"You divided by "+a+". Multiply both sides by "+a+" to clear the fraction."},{v:I(a*c+b),why:"Moving "+num(b)+" across changes its sign."},{v:I(c-b),why:"You forgot the denominator "+a+"."}],
+  steps:[[frh(v+T(b),a)+" = "+num(c),""],[v+T(b)+" = "+num(c)+" × "+a,"× "+a+" on both sides"],[v+T(b)+" = "+num(a*c),""],[v+" = "+num(a*c)+T(-b),"Move "+num(b)+" across"],[v+" = "+num(x),""]],rule:"Clear the fraction first: × the denominator on BOTH sides."}});
+LV[4].g.push(function(){var v=V(),a=ri(2,9),c=nz(-6,6),b=nz(-9,9),x=-a*c-b;
+ return {q:frh(v+T(b),M+a)+" = "+num(c),zh:"分母是負數，乘的時候要變號",ans:I(x),pre:v+" = ",
+  wrong:[{v:I(a*c-b),why:"The denominator is "+M+a+", so multiply by "+M+a+"."},{v:I(-a*c+b),why:"Moving "+num(b)+" across changes its sign."},{v:I(a*c+b),why:"Two sign mistakes: multiply by "+M+a+", and move "+num(b)+" with a sign change."}],
+  steps:[[frh(v+T(b),M+a)+" = "+num(c),""],[v+T(b)+" = "+num(c)+" × ("+M+a+")","× ("+M+a+") on both sides"],[v+T(b)+" = "+num(-a*c),""],[v+" = "+num(x),"Move "+num(b)+" across"]],rule:"× the denominator, sign included."}});
+LV[4].g.push(function(){var v=V(),a=ri(2,9),c=nz(-5,5),b=nz(-9,9),neg=Math.random()<0.4,x=neg?-a*c-b:a*c-b;
+ return {q:(neg?M:"")+frh(1,a)+"("+v+T(b)+") = "+num(c),zh:"乘以分母，清除分數",ans:I(x),pre:v+" = ",
+  wrong:[{v:sub(Q(c,a),I(b)),why:"Multiply both sides by "+(neg?M:"")+a+"; don't divide."},{v:I((neg?-a*c:a*c)+b),why:"Moving "+num(b)+" across changes its sign."},{v:I(neg?a*c-b:-a*c-b),why:neg?"There is a minus in front, so multiply by "+M+a+".":"Check the sign when you multiply."}],
+  steps:[[(neg?M:"")+frh(1,a)+"("+v+T(b)+") = "+num(c),""],[v+T(b)+" = "+num(c)+" × "+(neg?"("+M+a+")":a),"× "+(neg?"("+M+a+")":a)+" on both sides"],[v+T(b)+" = "+num(neg?-a*c:a*c),""],[v+" = "+num(x),"Move "+num(b)+" across"]],rule:"× the denominator on both sides first."}});
+LV[4].g.push(function(){var v=V(),a=pick([3,4,5,6,7,8,9]),q=pick([2,3,4,5,6]);if(a===q)a+=1;var p=ri(1,q-1),d=nz(-6,6),L=lcm(a,q),xa=Q(a*(d*q+p),q);
+ var r=xa;
+ return {q:frh(v,a)+" "+M+" "+frh(p,q)+" = "+num(d),zh:"兩邊乘分母的 L.C.M. "+L,ans:r,pre:v+" = ",
+  wrong:[{v:Q(a*(d*q-p),q),why:"− "+H(Q(p,q),false)+" moves across as + "+H(Q(p,q),false)+"."},{v:Q(a*(d+p*L/q),L),why:"When you × "+L+", multiply EVERY term, including "+num(d)+"."},{v:Q(d*q+p,q*a),why:"You divided by "+a+" at the end instead of multiplying."}],
+  steps:[[frh(v,a)+" "+M+" "+frh(p,q)+" = "+num(d),""],[(L/a===1?"":(L/a))+v+" "+M+" "+(p*L/q)+" = "+num(d*L),"× "+L+" (L.C.M. of "+a+" and "+q+") on EVERY term"],[(L/a===1?"":(L/a))+v+" = "+num(d*L)+" + "+(p*L/q),"Move across"],[(L/a===1?"":(L/a))+v+" = "+num(d*L+p*L/q),""],[v+" = "+H(r),L/a===1?"":"÷ "+(L/a)]],rule:"Several fractions: × the L.C.M. of the denominators on EVERY term."}});
+LV[4].g.push(function(){var v=pick(["x","n","k","y"]),n=ri(2,5),q=ri(2,9),x=nz(-6,6),t=nz(-4,4),p=n*x+q*t;if(p<=0){x+=Math.ceil((1-p)/n);p=n*x+q*t}var m=ri(1,9),r=m-t;
+ return {q:m+" "+M+" "+frh(p+" "+M+" "+n+v,q)+" = "+num(r),zh:"減號在分數前：整個分子都要變號",ans:I(x),pre:v+" = ",
+  wrong:[{v:Q(q*(m-r)-p,n),why:"Careful: "+frh(p+" − "+n+v,q)+" = "+num(t)+", so "+p+" − "+n+v+" = "+num(q*t)+"."},{v:Q(p+q*(m-r),n),why:"Check the sign when moving "+p+" across."},{v:Q(p-(m-r),n),why:"You forgot to × "+q+"."}],
+  steps:[[m+" "+M+" "+frh(p+" "+M+" "+n+v,q)+" = "+num(r),""],[M+frh(p+" "+M+" "+n+v,q)+" = "+num(r)+" "+M+" "+m,"Move "+m+" across"],[M+frh(p+" "+M+" "+n+v,q)+" = "+num(r-m),""],[frh(p+" "+M+" "+n+v,q)+" = "+num(m-r),"× ("+M+"1) on both sides"],[p+" "+M+" "+n+v+" = "+num(q*(m-r)),"× "+q],[M+n+v+" = "+num(q*(m-r)-p),"Move "+p+" across"],[v+" = "+num(x),"÷ ("+M+n+")"]],rule:"A minus in front of a fraction applies to the WHOLE numerator."}});
+LV[4].g.push(function(){var v=V(),b,c,x,k=ri(2,5),t,s,a;do{b=ri(2,5);c=ri(2,7);x=nz(-6,6);t=nz(-5,5);s=c*t;a=s-b*x}while(Math.abs(a)>12);var d=k*t;
+ /* k(a + b x)/c = d -> a+bx = cd/k */
+ return {q:frh(k+"("+(a===0?"":num(a)+" + ")+b+v+")",c)+" = "+num(d),zh:"先 × 分母，再 ÷ 括號外的數",ans:I(x),pre:v+" = ",
+  wrong:[{v:Q(c*d-a,b),why:"You forgot to ÷ "+k+" (the number outside the brackets)."},{v:Q(c*d/k+a,b),why:"Moving "+num(a)+" across changes its sign."},{v:div(sub(Q(d*k,c),I(a)),I(b)),why:"× "+c+" and ÷ "+k+", not the other way round."}],
+  steps:[[frh(k+"("+(a===0?"":num(a)+" + ")+b+v+")",c)+" = "+num(d),""],[k+"("+(a===0?"":num(a)+" + ")+b+v+") = "+num(c*d),"× "+c+" on both sides"],[(a===0?"":num(a)+" + ")+b+v+" = "+num(c*d/k),"÷ "+k+" on both sides"],[b+v+" = "+num(c*d/k-a),a===0?"":"Move "+num(a)+" across"],[v+" = "+num(x),"÷ "+b]],rule:"× the denominator, then ÷ the number outside the brackets."}});
+
+/* ---------- quiz engine ---------- */
+var $=function(id){return document.getElementById(id)};
+var ROUND=10,cur=null,list=[],i=0,pts=0,wrongTypes=[],log=[],answered=false;
+var box=$("levels");
+LV.forEach(function(L,k){var b=document.createElement("button");b.className="big lvl u"+(k+1);b.type="button";
+ b.innerHTML=L.t+'<small>'+L.s+' · '+L.zh+'</small>';b.onclick=function(){start([k])};box.appendChild(b)});
+var mixB=document.createElement("button");mixB.className="big u6";mixB.type="button";mixB.innerHTML="🎲 Mix: all levels<small>10 random questions from Levels 1–5 · 混合練習</small>";mixB.onclick=function(){start([0,1,2,3,4])};box.appendChild(mixB);
+function applyZh(){$("qzh").style.display=$("zhToggle").checked?"":"none"}
+$("zhToggle").onchange=applyZh;
+
+function make(lv,gi){var L=LV[lv],g=(gi===undefined)?Math.floor(Math.random()*L.g.length):gi,o,tries=0;
+ do{o=L.g[g]();tries++}while(tries<20&&!ok(o));o.lv=lv;o.gi=g;return o}
+function ok(o){if(!o.ans||!isFinite(o.ans.n)||o.ans.d===0)return false;return true}
+function opts(o){var seen=[o.ans],out=[{v:o.ans,ok:true}];
+ o.wrong.forEach(function(w){if(!w.v||!isFinite(w.v.n)||!isFinite(w.v.d)||w.v.d===0)return;if(seen.some(function(s){return eq(s,w.v)}))return;seen.push(w.v);out.push({v:w.v,why:w.why})});
+ var k=1;while(out.length<4){var c=Q(o.ans.n+k*o.ans.d*(k%2?1:-1),o.ans.d);k++;if(seen.some(function(s){return eq(s,c)}))continue;seen.push(c);out.push({v:c,why:"Check each step again with the working below."})}
+ return shuffle(out.slice(0,4))}
+
+function start(levels,plan){
+ list=[];for(var n=0;n<ROUND;n++){if(plan&&plan.length){var p=plan[n%plan.length];list.push(make(p[0],p[1]))}else list.push(make(pick(levels)))}
+ cur={levels:levels};i=0;pts=0;wrongTypes=[];log=[];
+ $("start").classList.add("hidden");$("end").classList.add("hidden");$("quiz").classList.remove("hidden");show();
+}
+function show(){var o=list[i];answered=false;
+ $("count").textContent="Question "+(i+1)+" of "+list.length;$("pts").textContent="⭐ "+pts;
+ $("barFill").style.width=(i/list.length*100)+"%";
+ $("topic").textContent=LV[o.lv].t;$("qtext").innerHTML='<span class="math">'+o.q+'</span>';$("qzh").textContent=LV[o.lv].zh+" · "+o.zh;applyZh();
+ var box=$("opts");box.innerHTML="";o.choices=opts(o);
+ o.choices.forEach(function(c,k){var b=document.createElement("button");b.className="opt";b.type="button";
+  b.innerHTML='<span class="l">'+"ABCD"[k]+'</span><span class="math">'+(o.pre||"")+H(c.v)+'</span>';b.onclick=function(){answer(k)};box.appendChild(b)});
+ $("fb").className="fb hidden";$("fb").innerHTML="";$("nextBtn").classList.add("hidden");window.scrollTo({top:0});
+}
+function stepsHtml(o){return '<div class="steps"><h4>✍️ Working 步驟</h4><ol>'+o.steps.map(function(s){return '<li><span class="math">'+s[0]+'</span>'+(s[1]?'<span class="why">'+s[1]+'</span>':'')+'</li>'}).join("")+'</ol></div>'+(o.rule?'<div class="rule">📌 '+o.rule+'</div>':'')}
+function answer(k){if(answered)return;answered=true;var o=list[i],c=o.choices[k],bs=$("opts").children;
+ for(var j=0;j<bs.length;j++){bs[j].disabled=true;if(o.choices[j].ok)bs[j].classList.add("right");else if(j===k)bs[j].classList.add("wrong");else bs[j].classList.add("dim")}
+ var fb=$("fb");
+ if(c.ok){pts++;fb.className="fb ok";fb.innerHTML="<b>✅ Correct! Well done.</b>"+stepsHtml(o)}
+ else{wrongTypes.push([o.lv,o.gi]);fb.className="fb no";fb.innerHTML="<b>❌ Not quite. The answer is "+(o.pre||"")+H(o.ans)+"</b>"+'<p class="mistake">🔎 <b style="display:inline">Your mistake:</b> '+c.why+'</p>'+stepsHtml(o)}
+ log.push({o:o,ok:c.ok});
+ $("pts").textContent="⭐ "+pts;$("nextBtn").textContent=i+1<list.length?"Next question":"See my score";$("nextBtn").classList.remove("hidden");$("nextBtn").focus();
+}
+$("nextBtn").onclick=function(){i++;if(i<list.length)show();else end()};
+function end(){$("quiz").classList.add("hidden");$("end").classList.remove("hidden");
+ var n=list.length;$("final").textContent=pts+" / "+n;$("stars").textContent=pts===n?"⭐⭐⭐":pts>=n*0.7?"⭐⭐":"⭐";
+ $("msg").textContent=pts===n?"Perfect! Try a harder level next.":pts>=n*0.7?"Great work! Practise your mistakes once more.":"Keep going! Read the working for each mistake, then try again.";
+ var bad=log.filter(function(x){return !x.ok});
+ $("reviewBox").innerHTML=bad.length?'<h3>Questions to review</h3><ol class="review">'+bad.map(function(x){return '<li><span class="math">'+x.o.q+'</span> → <b>'+(x.o.pre||"")+H(x.o.ans)+'</b></li>'}).join("")+'</ol>':"";
+ $("weakBtn").classList.toggle("hidden",!wrongTypes.length);window.scrollTo({top:0});
+}
+$("weakBtn").onclick=function(){start(cur.levels,wrongTypes.slice())};
+$("againBtn").onclick=function(){start(cur.levels)};
+$("homeBtn").onclick=function(){$("end").classList.add("hidden");$("start").classList.remove("hidden");window.scrollTo({top:0})};
+window.__LV=LV;window.__H=H;window.__opts=opts;window.__make=make;
+})();
+</script>
+</body>
+</html>
