@@ -66,6 +66,7 @@ const TYPES=[
 ];
 function typeOf(n){return TYPES.find(t=>t.match.test(n));}
 function nice(file){
+  if(/exam1-mock-exam/i.test(file)) return {title:"中史 上學期第一次小測 模擬卷（互動）",form:"F1"};
   let s=file.replace(/\.html?$/i,"");
   const form=(s.match(/^(F\d)[_-]/i)||[])[1];
   if(form) s=s.slice(form.length+1);
@@ -75,6 +76,7 @@ function nice(file){
 }
 // Group key: optional book (1A/1B) + unit number
 function groupOf(n){
+  if(/mock-exam/i.test(n)) return {key:"0-000",label:"Exam 1 模擬卷"};
   const book=((n.match(/[_-](\d[AB])[_-]/i)||[])[1]||"").toUpperCase();
   const m=n.match(/unit\s?_?-?(\d+)(?:-(\d+))?/i);
   const u=m?+m[1]:999, label=m?("Unit "+m[1]+(m[2]?"–"+m[2]:"")):"Other files";

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>中一中史 上學期第一次小測 模擬卷（互動）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1F2B37;--mut:#5B6B7A;--line:#C8D3DC;--bg:#EEF2F5;--paper:#fff;--acc:#B5452B;--ok:#1E8E5A;--bad:#C0392B;--sel:#2F80ED}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Lexend","Noto Sans TC",sans-serif;font-size:17px;line-height:1.65}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 90px}
+a.back{display:inline-block;color:var(--ink);text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:6px 14px;font-weight:700;background:var(--paper)}
+h1{font-size:1.45rem;line-height:1.35;margin:14px 0 4px}.sub{color:var(--mut);margin:0 0 10px;font-size:.95rem}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+h2{font-size:1.15rem;margin:22px 0 4px;padding-left:10px;border-left:8px solid var(--acc)}
+.q .stem{font-weight:700;margin-bottom:6px}.q.right{border-color:var(--ok)}.q.wrong{border-color:var(--bad)}
+table.t{border-collapse:collapse;margin:6px 0;font-size:.95rem}table.t td,table.t th{border:1.5px solid var(--line);padding:4px 12px;text-align:center}table.t th{background:var(--bg)}
+.items{margin:4px 0 8px;font-size:.96rem}.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}.chain .bx{border:2px solid var(--ink);border-radius:10px;padding:4px 10px;text-align:center;font-size:.92rem}
+.opt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:9px 12px;margin:6px 0;cursor:pointer}
+.opt b{display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:8px;background:var(--bg)}
+.opt.on{border-color:var(--sel);background:#EAF2FE}.opt.on b{background:var(--sel);color:#fff}
+.opt.ok{border-color:var(--ok);background:#E8F6EF}.opt.ok b{background:var(--ok);color:#fff}.opt.no{border-color:var(--bad);background:#FBECEA}
+.fb{margin-top:8px;padding:8px 12px;border-radius:10px;font-size:.95rem;display:none}.done .fb{display:block}.fb.g{background:#E8F6EF}.fb.r{background:#FBECEA}
+.bank{display:flex;flex-wrap:wrap;gap:6px}.bank span{border:2px solid var(--line);border-radius:8px;padding:2px 10px;background:var(--bg);font-size:.95rem}.bank span.used{opacity:.4;text-decoration:line-through}
+select{font:inherit;font-size:16px;border:2px solid var(--sel);border-radius:8px;padding:2px 4px;margin:2px 3px;background:#fff;color:var(--ink);max-width:9em}
+select.ok{border-color:var(--ok);background:#E8F6EF}select.no{border-color:var(--bad);background:#FBECEA}
+.fillq{margin:10px 0;line-height:2.2}.corr{color:var(--ok);font-weight:700;font-size:.9rem;margin-left:2px}
+.src{border:2px solid var(--ink);border-radius:12px;padding:10px 14px;text-indent:2em;background:#FFFDF6}.cite{text-align:right;font-size:.9rem;color:var(--mut);font-style:italic}
+textarea{width:100%;min-height:130px;font:inherit;font-size:16px;border:2px solid var(--line);border-radius:12px;padding:10px;resize:vertical}
+.ms{display:none;margin-top:10px;background:#F4F7FA;border-radius:12px;padding:10px 12px;font-size:.95rem}.done .ms{display:block}
+.ms label{display:flex;gap:8px;align-items:flex-start;margin:5px 0}.ms input{width:20px;height:20px;margin-top:3px;flex:none}
+.btn{font:inherit;font-weight:700;border:2px solid var(--ink);border-radius:12px;padding:10px 18px;background:var(--ink);color:#fff;cursor:pointer}.btn.alt{background:#fff;color:var(--ink)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:2px solid var(--line);padding:10px 14px;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;z-index:5}
+.score{font-weight:700}.big{font-size:2rem;font-weight:700}.hidden{display:none}
+.res table{border-collapse:collapse;width:100%}.res td{padding:4px 6px;border-bottom:1px solid var(--line)}.res td:last-child{text-align:right;font-weight:700}
+</style>
+<script src="/study/gate.js"></script>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="./">← 中史</a>
+<h1>中一級中國歷史科<br>上學期第一次小測　模擬卷</h1>
+<p class="sub">範圍：中華民族與早期國家的起源（第1–3節）、秦朝的統一及統治措施　·　總分 40 分　·　建議時間 35 分鐘</p>
+<div class="card" style="font-size:.95rem">做法：先完成全部題目，然後按底部「<b>交卷</b>」。A、B 部會自動評分；C 部會顯示評分參考，你可以按自己答案剔選得分點。答案會自動暫存在這部裝置。</div>
+<div id="res" class="card res hidden"></div>
+<h2>A. 選擇題（每題 1 分，共 10 分）</h2><div id="mc"></div>
+<h2>B. 填充題（每空格 1 分，共 15 分）</h2>
+<div class="card"><div style="margin-bottom:6px">從下列詞語中選出適當的答案（每個答案最多用一次）：</div><div class="bank" id="bank"></div></div>
+<div class="card" id="fill"></div>
+<h2>C. 資料題（15 分）</h2>
+<div class="card"><div>細閱以下資料，然後回答問題。</div><div class="src" id="src"></div><div class="cite">據課本內容改寫</div></div>
+<div id="cq"></div>
+</div>
+<div class="bar"><span class="score" id="prog"></span><button class="btn" id="submit" type="button">交卷</button><button class="btn alt hidden" id="reset" type="button">重新作答</button></div>
+<script>
+const D={"mc": [{"s": "下列有關中國境內遠古人類及其發現地點的配對，哪些是正確的？", "ex": "<table class=\"t\"><tr><th></th><th>遠古人類</th><th>發現地點</th></tr><tr><td>（1）</td><td>元謀人</td><td>雲南</td></tr><tr><td>（2）</td><td>藍田人</td><td>河南</td></tr><tr><td>（3）</td><td>北京人</td><td>北京周口店</td></tr><tr><td>（4）</td><td>藍田人</td><td>陝西</td></tr></table>", "o": ["（1）（2）（3）", "（1）（3）（4）", "（2）（3）（4）", "（1）（2）（4）"], "a": 1, "e": "藍田人在陝西，不是河南。"}, {"s": "下列哪一項是良渚文化的特色？", "ex": "", "o": ["陶器以褐紅色為主，繪有圖案", "建造半地穴式房屋", "建造干欄式房屋", "發源於黃河中上游"], "a": 2, "e": "干欄式房屋是良渚文化；彩陶、半地穴式房屋是仰韶文化；良渚在長江下游。"}, {"s": "黃帝在哪裏打敗炎帝，被各部落擁戴為共主？", "ex": "", "o": ["涿鹿", "阪泉", "鳴條", "牧野"], "a": 1, "e": "黃帝在阪泉打敗炎帝；在涿鹿打敗蚩尤。"}, {"s": "「中華」一詞是由哪兩個概念結合而成的？", "ex": "", "o": ["中原＋華山", "中國＋華夏", "中央＋夏水", "中土＋華族"], "a": 1, "e": "中國（居於天下中央）＋華夏 → 中華。"}, {"s": "下圖中 X、Y、Z 的正確答案是甚麼？", "ex": "<div class=\"chain\"><div class=\"bx\">商湯在 <b>X</b><br>打敗夏桀</div><span>→</span><div class=\"bx\">姬發在 <b>Y</b><br>打敗商軍</div><span>→</span><div class=\"bx\">周平王遷都至 <b>Z</b></div></div><table class=\"t xyz\"><tr><th></th><th>X</th><th>Y</th><th>Z</th></tr><tr><td>A</td><td>牧野</td><td>鳴條</td><td>洛邑</td></tr><tr><td>B</td><td>鳴條</td><td>牧野</td><td>鎬京</td></tr><tr><td>C</td><td>牧野</td><td>鳴條</td><td>鎬京</td></tr><tr><td>D</td><td>鳴條</td><td>牧野</td><td>洛邑</td></tr></table>", "o": null, "a": 3, "e": "商湯在鳴條敗夏桀；姬發在牧野敗商軍；周平王遷都洛邑（鎬京是西周首都）。"}, {"s": "下列哪幾項是商朝滅亡的原因？", "ex": "<div class=\"items\">（1）商紂荒淫無度<br>（2）商紂興建華麗宮殿<br>（3）商紂殘害忠臣和百姓<br>（4）商紂寵愛褒姒，廢申后</div>", "o": ["（1）（2）（3）", "（1）（2）（4）", "（1）（3）（4）", "（2）（3）（4）"], "a": 0, "e": "寵愛褒姒、廢申后的是周幽王，不是商紂。"}, {"s": "西周滅亡的直接原因是甚麼？", "ex": "", "o": ["秦國吞併洛邑", "諸侯擁立宜臼為王", "申侯聯合犬戎攻陷鎬京", "周室推行封建制度"], "a": 2, "e": "申侯聯合犬戎攻陷鎬京，幽王被殺，西周亡。"}, {"s": "六國曾「合縱」抗秦，秦國用甚麼策略把它瓦解？", "ex": "", "o": ["連橫", "遠交近攻", "離間計", "變法"], "a": 0, "e": "六國「合縱」，秦國以「連橫」瓦解。"}, {"s": "秦王政滅六國的次序，下列哪一項是正確的？", "ex": "", "o": ["韓→魏→趙→楚→齊→燕", "趙→韓→魏→燕→楚→齊", "韓→趙→魏→楚→燕→齊", "魏→韓→趙→楚→燕→齊"], "a": 2, "e": "韓→趙→魏→楚→燕→齊。"}, {"s": "下列哪幾項是秦國能夠統一六國的原因？", "ex": "<div class=\"items\">（1）位處關中，土地肥沃，地勢易守難攻<br>（2）用人不問出身、國籍，重用商鞅、李斯等人才<br>（3）推行封建制度，分封諸侯<br>（4）人民渴望和平，認為統一有利通商</div>", "o": ["（1）（2）（3）", "（1）（2）（4）", "（1）（3）（4）", "（2）（3）（4）"], "a": 1, "e": "秦國統一後廢除封建，推行郡縣；(3) 是周朝的制度。"}], "fill": [{"p": ["黃帝在", "打敗蚩尤。"], "a": ["涿鹿"]}, {"p": ["黃帝、炎帝被後世視為華夏始祖，中國人自稱「", "子孫」。"], "a": ["炎黃"]}, {"p": ["商朝多次遷都，盤庚遷都至", "後定居下來，因此商朝又稱殷商。"], "a": ["殷"]}, {"p": ["周幽王寵愛", "，廢申后和太子宜臼。"], "a": ["褒姒"]}, {"p": ["東周的春秋時期，周室衰弱，出現「春秋", "」；戰國時期，諸侯壯大，出現「戰國", "」。"], "a": ["五霸", "七雄"]}, {"p": ["秦國經", "變法，日漸強大。"], "a": ["商鞅"]}, {"p": ["在", "之戰，秦國打敗趙國，六國再無力抵擋秦國。"], "a": ["長平"]}, {"p": ["秦朝中央設「三公」、「", "」；地方廢除封建，設立", "、縣。"], "a": ["九卿", "郡"]}, {"p": ["秦始皇命李斯制定", "，作為全國通行的文字；後來有人簡省筆畫，形成", "。"], "a": ["小篆", "隸書"]}, {"p": ["秦朝統一貨幣，全國以", "為「上幣」，", "為「下幣」。"], "a": ["黃金", "銅錢"]}, {"p": ["秦朝開鑿", "，連接湘江和灕江，有助開發嶺南。"], "a": ["靈渠"]}], "bank": ["褒姒", "阪泉", "五嶺", "五霸", "涿鹿", "銅錢", "隸書", "大篆", "炎黃", "殷", "郡", "小篆", "長平", "九卿", "黃金", "七雄", "商鞅", "牧野", "楷書", "宜臼", "鎬京", "靈渠"], "src": "秦王政滅六國後，自稱「始皇帝」。他廢除周朝的封建制度，把全國分為三十六郡，郡下設縣，郡縣的官員由皇帝直接任命，不可世襲。他又命李斯制定小篆，作為全國通行的文字，並統一貨幣和度量衡。此外，秦始皇下令燒毀民間的書籍，只保留秦國史書和醫藥、占卜、種植的書；又禁止私人講學和議論政事，並活埋了四百多名儒生和方士。", "c": [{"q": "根據資料，指出秦始皇推行的三項統治措施。", "m": 3, "pts": ["廢除封建，推行郡縣制度（官員由皇帝任命，不可世襲）", "統一文字（小篆）", "統一貨幣", "統一度量衡", "焚書坑儒（燒書、禁止私人講學及議政、活埋儒生）"], "rule": "任答三項，每項 1 分。"}, {"q": "試從政治、經濟、文化三方面，各舉一項資料中的措施，說明它對秦朝或後世的影響。", "m": 6, "pts": ["政治－措施：廢封建、設郡縣，權力集中於皇帝", "政治－影響：確立中央集權大一統政體，成為後世二千多年政治制度的藍本", "經濟－措施：統一貨幣及度量衡", "經濟－影響：交易標準一致，有利商業貿易", "文化－措施：統一文字／焚書坑儒", "文化－影響：有助各地文化交流／書籍被毀、壓制思想，不利學術發展"], "rule": "每方面：措施 1 分＋影響 1 分。"}, {"q": "你認為秦始皇的統治措施是利多於弊，還是弊多於利？試舉例解釋你的答案。", "m": 6, "pts": ["清楚表明立場（利多於弊／弊多於利）", "例子一：指出措施", "例子一：解釋利或弊", "例子二：指出措施", "例子二：解釋利或弊", "有總結，回應立場"], "rule": "兩種立場皆可，須有例子支持。", "model": "<b>利多於弊：</b>郡縣制建立中央集權，奠定大一統基礎；統一文字、貨幣、度量衡促進文化交流和商業，影響深遠。焚書坑儒雖有損文化，但影響較短暫。<br><b>弊多於利：</b>焚書使大量古籍被毀，坑儒和禁止講學壓制思想自由；嚴刑峻法、連坐法和大型工程勞役人民，耗用人力物力，令人民不滿。"}]};const $=id=>document.getElementById(id);const KEY='chist-exam1-mock';
+let st={mc:Array(D.mc.length).fill(-1),fill:D.fill.map(f=>f.a.map(()=>'')),c:D.c.map(()=>''),ck:D.c.map(c=>c.pts.map(()=>false)),done:false};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.mc&&s.mc.length===D.mc.length)st=s;}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function build(){
+ $('mc').innerHTML=D.mc.map((q,i)=>`<div class="card q" id="m${i}"><div class="stem">${i+1}. ${q.s}</div>${q.ex}${q.o?'':''}<div>${(q.o||['A','B','C','D']).map((o,k)=>`<button type="button" class="opt" data-i="${i}" data-k="${k}"><b>${'ABCD'[k]}</b><span>${q.o?o:'（見上表）'}</span></button>`).join('')}</div><div class="fb"></div></div>`).join('');
+ $('bank').innerHTML=D.bank.map(w=>`<span data-w="${w}">${w}</span>`).join('');
+ const opts='<option value="">（選擇）</option>'+D.bank.map(w=>`<option>${w}</option>`).join('');
+ $('fill').innerHTML=D.fill.map((f,i)=>`<div class="fillq">${i+1}. `+f.p.map((p,j)=>p+(j<f.a.length?`<select data-i="${i}" data-j="${j}" aria-label="第${i+1}題空格${j+1}">${opts}</select><span class="corr" id="c${i}_${j}"></span>`:'')).join('')+'</div>').join('');
+ $('src').textContent=D.src;
+ $('cq').innerHTML=D.c.map((c,i)=>`<div class="card q" id="cq${i}"><div class="stem">${i+1}. ${c.q}（${c.m} 分）</div><textarea data-i="${i}" placeholder="在這裏寫答案…"></textarea><div class="ms"><b>評分參考：</b>${c.rule} 剔選你答到的得分點（最多 ${c.m} 分）：${c.pts.map((p,k)=>`<label><input type="checkbox" data-i="${i}" data-k="${k}"><span>${p}</span></label>`).join('')}${c.model?`<div style="margin-top:6px"><b>參考答案：</b><br>${c.model}</div>`:''}<div style="margin-top:6px">本題得分：<b id="cs${i}">0</b> / ${c.m}</div></div></div>`).join('');
+}
+function sync(){
+ document.querySelectorAll('.opt').forEach(b=>b.classList.toggle('on',st.mc[b.dataset.i]==b.dataset.k));
+ document.querySelectorAll('select').forEach(s=>s.value=st.fill[s.dataset.i][s.dataset.j]);
+ document.querySelectorAll('textarea').forEach(t=>t.value=st.c[t.dataset.i]);
+ document.querySelectorAll('.ms input').forEach(c=>c.checked=st.ck[c.dataset.i][c.dataset.k]);
+ const used=new Set(st.fill.flat().filter(Boolean));document.querySelectorAll('#bank span').forEach(s=>s.classList.toggle('used',used.has(s.dataset.w)));
+ const nA=st.mc.filter(x=>x>=0).length,nB=st.fill.flat().filter(Boolean).length,nC=st.c.filter(x=>x.trim()).length;
+ $('prog').textContent=st.done?'':`已答：A ${nA}/10 · B ${nB}/15 · C ${nC}/3`;
+ if(st.done)mark();
+}
+function cScore(i){return Math.min(D.c[i].m,st.ck[i].filter(Boolean).length)}
+function mark(){
+ document.body.classList.add('done');let a=0,b=0;
+ D.mc.forEach((q,i)=>{const el=$('m'+i),ok=st.mc[i]===q.a;a+=ok;el.classList.add('done',ok?'right':'wrong');el.classList.remove(ok?'wrong':'right');
+  el.querySelectorAll('.opt').forEach(o=>{const k=+o.dataset.k;o.classList.toggle('ok',k===q.a);o.classList.toggle('no',k===st.mc[i]&&!ok);o.disabled=true});
+  const fb=el.querySelector('.fb');fb.className='fb '+(ok?'g':'r');fb.innerHTML=(ok?'✅ 正確！':'❌ 答案是 <b>'+'ABCD'[q.a]+'</b>。')+' '+q.e;});
+ D.fill.forEach((f,i)=>f.a.forEach((ans,j)=>{const s=document.querySelector(`select[data-i="${i}"][data-j="${j}"]`),ok=st.fill[i][j]===ans;b+=ok;s.className=ok?'ok':'no';s.disabled=true;$(`c${i}_${j}`).textContent=ok?'✓':'→ '+ans;}));
+ let c=0;D.c.forEach((q,i)=>{const v=cScore(i);c+=v;$('cs'+i).textContent=v;});
+ const tot=a+b+c;
+ $('res').classList.remove('hidden');$('res').innerHTML=`<div style="text-align:center"><div class="big">${tot} / 40</div><div>${tot>=34?'🌟 非常好！':tot>=26?'👍 做得不錯，溫習錯題吧！':'💪 再溫習筆記，然後重做一次！'}</div></div><table><tr><td>A. 選擇題</td><td>${a} / 10</td></tr><tr><td>B. 填充題</td><td>${b} / 15</td></tr><tr><td>C. 資料題（自評）</td><td>${c} / 15</td></tr></table><div style="font-size:.9rem;color:var(--mut);margin-top:6px">C 部分數會隨你剔選的得分點更新。</div>`;
+ $('submit').classList.add('hidden');$('reset').classList.remove('hidden');$('prog').textContent='總分 '+tot+' / 40';
+}
+build();
+document.addEventListener('click',e=>{const o=e.target.closest('.opt');if(o&&!st.done){st.mc[o.dataset.i]=+o.dataset.k;save();sync();}});
+document.addEventListener('change',e=>{const t=e.target;if(t.tagName==='SELECT'){st.fill[t.dataset.i][t.dataset.j]=t.value;save();sync();}
+ if(t.type==='checkbox'){st.ck[t.dataset.i][t.dataset.k]=t.checked;save();mark();}});
+document.addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA'){st.c[e.target.dataset.i]=e.target.value;save();sync();}});
+$('submit').onclick=()=>{const nA=st.mc.filter(x=>x>=0).length,nB=st.fill.flat().filter(Boolean).length;
+ const miss=(10-nA)+(15-nB);if(miss&&!document.getElementById('submit').dataset.warned){$('submit').dataset.warned=1;$('submit').textContent=`尚有 ${miss} 題未答，再按一次交卷`;return;}
+ st.done=true;save();sync();$('res').scrollIntoView({behavior:'smooth'});};
+$('reset').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){};location.reload();};
+sync();
+</script>
+</body>
+</html>
